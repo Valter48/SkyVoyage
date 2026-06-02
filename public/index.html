@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyVoyage - Fedezze fel a világot</title>
+  <meta name="description" content="Prémium légitársaság szolgáltatások - Foglaljon repülőjegyet a világ legszebb helyeire">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header-container">
+    <a href="#" class="logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1l5.5 3.3-2.8 2.8L4 14c-.4 0-.7.2-.9.5l-.1.3c-.1.4 0 .8.3 1l3.9 2 2 3.9c.2.3.6.4 1 .3l.3-.1c.3-.2.5-.5.5-.9l.4-2.4 2.8-2.8 3.3 5.5c.2.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+      </svg>
+      <span>SkyVoyage</span>
+    </a>
+
+    <nav class="nav-desktop">
+      <a href="#destinations">Utazások</a>
+      <a href="#booking">Foglalás</a>
+      <a href="#deals">Akciók</a>
+      <a href="#experiences">Élmények</a>
+      <a href="#contact">Kapcsolat</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-login" onclick="openAuthModal()">Bejelentkezés</button>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </div>
+
+
+  <nav class="nav-mobile" id="mobileMenu">
+    <a href="#destinations" onclick="closeMobileMenu()">Utazások</a>
+    <a href="#booking" onclick="closeMobileMenu()">Foglalás</a>
+    <a href="#deals" onclick="closeMobileMenu()">Akciók</a>
+    <a href="#experiences" onclick="closeMobileMenu()">Élmények</a>
+    <a href="#contact" onclick="closeMobileMenu()">Kapcsolat</a>
+    <button class="btn-login-mobile" onclick="openAuthModal(); closeMobileMenu();">Bejelentkezés</button>
+  </nav>
+</header>
+
+
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-HCLe4U6XqVYxVHmMfEwEqEkBtbGdGJ.png" alt="Hatter">
+  </div>
+  <div class="hero-plane">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/plane-9gLw9FRUqfieUbb4S7s1RcNl9rlPBr.png" alt="Repulogep">
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">Fedezze fel a világ csodáit</h1>
+    <p class="hero-subtitle">Prémium utazási élmények, felejthetetlen kalandok és kiváló szolgáltatások várják Önt.</p>
+
+    <div class="booking-form-hero">
+      <div class="form-group">
+        <label>Honnan</label>
+        <input type="text" placeholder="Budapest (BUD)">
+      </div>
+      <div class="form-group">
+        <label>Hova</label>
+        <input type="text" placeholder="Válasszon úti célt">
+      </div>
+      <div class="form-group">
+        <label>Dátum</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Utasok</label>
+        <select>
+          <option>1 utas</option>
+          <option>2 utas</option>
+          <option>3 utas</option>
+          <option>4+ utas</option>
+        </select>
+      </div>
+      <button class="btn-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        Keresés
+      </button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Gördíts lejjebb</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- uticelok -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-header">
+      <h2>Népszerű Úti célok</h2>
+      <p>Fedezze fel legjobb ajánlatainkat a világ legszebb helyeire</p>
+    </div>
+
+    <div class="destinations-grid">
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/germany-yExio52OLoU9aC7b1QEhQika9Yti5j.jpg" alt="Nemetorszag">
+          <div class="destination-badge">Népszerű</div>
+        </div>
+        <div class="destination-content">
+          <h3>Németország</h3>
+          <p class="destination-desc">Neuschwanstein kastély és a bajor Alpok</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.9</span>
+            </div>
+            <div class="destination-price">89 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/france-BDvLEfkSe1tyXyEICujSSHEcwOQsGL.jpg" alt="Franciaorszag">
+          <div class="destination-badge hot">Akció</div>
+        </div>
+        <div class="destination-content">
+          <h3>Franciaország</h3>
+          <p class="destination-desc">Párizs, az Eiffel-torony és a romantika városa</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.8</span>
+            </div>
+            <div class="destination-price">75 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/greece-8iawH9l5sq9bdjUJm1wm824lVInLCW.jpg" alt="Gorogorszag">
+        </div>
+        <div class="destination-content">
+          <h3>Görögország</h3>
+          <p class="destination-desc">Santorini fehér hazai és a kék Egei-tenger</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.9</span>
+            </div>
+            <div class="destination-price">95 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/estonia-0v8DpqoCL00pdnsAHVxEe5QDFpwiC7.webp" alt="Esztorszag">
+        </div>
+        <div class="destination-content">
+          <h3>Észtország</h3>
+          <p class="destination-desc">Tallinn középkori óvárosa és balti hangulat</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.7</span>
+            </div>
+            <div class="destination-price">55 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/india-8WfZRpukgn0ddoNUXQWrDueVyBmobr.jpeg" alt="India">
+          <div class="destination-badge">Uj</div>
+        </div>
+        <div class="destination-content">
+          <h3>India</h3>
+          <p class="destination-desc">A Taj Mahal és az örökké élő kultúra</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.8</span>
+            </div>
+            <div class="destination-price">145 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <div class="destination-image">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cyprus-1crxuv8eYddbmSB3bsFgjTV2PKHbK2.jpg" alt="Ciprus">
+          <div class="destination-badge hot">-30%</div>
+        </div>
+        <div class="destination-content">
+          <h3>Ciprus</h3>
+          <p class="destination-desc">Kristálytiszta vízek és mediterrán napfény</p>
+          <div class="destination-meta">
+            <div class="destination-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>4.6</span>
+            </div>
+            <div class="destination-price">65 000 Ft-tól</div>
+          </div>
+          <button class="btn-book">Foglalás</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Foglalás -->
+<section class="booking-section" id="booking">
+  <div class="booking-bg">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg1-W1jZYB1IplW6vkouDCiXtYgyq8qQ3W.png" alt="Hatter">
+  </div>
+  <div class="container">
+    <div class="section-header light">
+      <h2>Hogyan foglaljon?</h2>
+      <p>Egyszerűen és gyorsan, mindössze néhány lépésben</p>
+    </div>
+
+    <div class="booking-steps">
+      <div class="booking-step">
+        <div class="step-number">1</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+        <h3>Keressen</h3>
+        <p>Válassza ki az úti célt és a dátumot</p>
+      </div>
+
+      <div class="step-connector"></div>
+
+      <div class="booking-step">
+        <div class="step-number">2</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>Válasszon</h3>
+        <p>Hasonlítsa össze az árakat</p>
+      </div>
+
+      <div class="step-connector"></div>
+
+      <div class="booking-step">
+        <div class="step-number">3</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="20" height="14" x="2" y="5" rx="2"/>
+            <line x1="2" x2="22" y1="10" y2="10"/>
+          </svg>
+        </div>
+        <h3>Fizessen</h3>
+        <p>Biztonságos online fizetés</p>
+      </div>
+
+      <div class="step-connector"></div>
+
+      <div class="booking-step">
+        <div class="step-number">4</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1l5.5 3.3-2.8 2.8L4 14c-.4 0-.7.2-.9.5l-.1.3c-.1.4 0 .8.3 1l3.9 2 2 3.9c.2.3.6.4 1 .3l.3-.1c.3-.2.5-.5.5-.9l.4-2.4 2.8-2.8 3.3 5.5c.2.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+          </svg>
+        </div>
+        <h3>Utazzon</h3>
+        <p>Élvezze az utazást!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- elmemyek -->
+<section class="experiences" id="experiences">
+  <div class="container">
+    <div class="section-header">
+      <h2>Utasaink élményei</h2>
+      <p>Osszák meg velünk az élményeiket</p>
+    </div>
+
+    <div class="experiences-grid">
+      <div class="experience-card">
+        <div class="experience-header">
+          <div class="experience-avatar">KA</div>
+          <div class="experience-info">
+            <h4>Kiss Anna</h4>
+            <span>Párizs, 2024</span>
+          </div>
+        </div>
+        <div class="experience-rating">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p>"Felejthetetlen élmény volt! A személyzet rendkívűl kedves és segítőkész volt. A járat időben indult és érkezett. Mindenképp ajánljuk!"</p>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div class="experience-avatar">NP</div>
+          <div class="experience-info">
+            <h4>Nagy Péter</h4>
+            <span>Santorini, 2024</span>
+          </div>
+        </div>
+        <div class="experience-rating">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p>"A görög szigetek varázslatos szépsége lenyűgözött. A SkyVoyage-nak köszönhetően minden tökéletesen ment, a foglalástól a visszatérésig."</p>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div class="experience-avatar">TM</div>
+          <div class="experience-info">
+            <h4>Tóth Mária</h4>
+            <span>München, 2024</span>
+          </div>
+        </div>
+        <div class="experience-rating">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p>"Első alkalommal utaztam a SkyVoyage-al és nem csalódtam! Az árak versenyképesek, a szolgáltatás kiváló. Legközelebb is velük utazom!"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- akciok -->
+<section class="deals" id="deals">
+  <div class="deals-bg">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg18-oAwtmXUq0fImL2yZIzNhfE0kVrd5ac.png" alt="Hatter">
+  </div>
+  <div class="container">
+    <div class="section-header light">
+      <h2>Aktuális Akciók</h2>
+      <p>Ne hagyja ki limitált idejű ajánlatainkat</p>
+    </div>
+
+    <div class="deals-grid">
+      <div class="deal-card">
+        <div class="deal-badge">-40%</div>
+        <h3>Korai foglalás kedvezmény</h3>
+        <p>Foglaljon 60 nappal előre és kapjon 40% kedvezményt minden europai járatra!</p>
+        <div class="deal-validity">Érvenyes: 2024. december 31-ig</div>
+        <button class="btn-deal">Részletek</button>
+      </div>
+
+      <div class="deal-card featured">
+        <div class="deal-badge">Különleges</div>
+        <h3>Családi csomag</h3>
+        <p>4 fő részére szóló utazás 2 fő árával! Gyermekek 12 éves korig ingyen utaznak.</p>
+        <div class="deal-validity">Limitált helyekkel</div>
+        <button class="btn-deal">Részletek</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-badge">-25%</div>
+        <h3>Hűségi ajánlat</h3>
+        <p>Utolsó pillanatos nyári utazások 25% kedvezménnyel a Földközi-tenger partjaira.</p>
+        <div class="deal-validity">Még 12 nap</div>
+        <button class="btn-deal">Részletek</button>
+      </div>
+    </div>
+
+    <div class="newsletter">
+      <h3>Íratkozzon fel hírlevelünkre</h3>
+      <p>Kapjon értesítést az új akciókról és különleges ajánlatokról</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Az Ön e-mail címe" required>
+        <button type="submit">Felíratkozás</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- alsoresz -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1l5.5 3.3-2.8 2.8L4 14c-.4 0-.7.2-.9.5l-.1.3c-.1.4 0 .8.3 1l3.9 2 2 3.9c.2.3.6.4 1 .3l.3-.1c.3-.2.5-.5.5-.9l.4-2.4 2.8-2.8 3.3 5.5c.2.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+          </svg>
+          <span>SkyVoyage</span>
+        </a>
+        <p>Prémíum légitársaság szolgáltatások 1998 óta. Biztonságos, kényelmes és megbízható utazás a világ minden pontjára.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Gyors linkek</h4>
+        <ul>
+          <li><a href="#destinations">Úti célok</a></li>
+          <li><a href="#booking">Foglalás</a></li>
+          <li><a href="#deals">Akciók</a></li>
+          <li><a href="#experiences">Vélemények</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Információk</h4>
+        <ul>
+          <li><a href="#">Rólunk</a></li>
+          <li><a href="#">Karrier</a></li>
+          <li><a href="#">Sajtó</a></li>
+          <li><a href="#">ÁSZF</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Kapcsolat</h4>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+36 1 234 5678</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>info@skyvoyage.hu</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>1051 Budapest, Vörösmarty tér 1.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 SkyVoyage. Minden jog fenntartva.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- bejelntkezes -->
+<div class="modal-overlay" id="authModal" onclick="closeAuthModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Bejelentkezés</button>
+      <button class="modal-tab" onclick="switchTab('register')">Regisztráció</button>
+    </div>
+
+    <form id="loginForm" class="modal-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>E-mail cím</label>
+        <input type="email" placeholder="pelda@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Jelszó</label>
+        <input type="password" placeholder="Az Ön jelszava" required>
+      </div>
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox">
+          <span>Emlékezzen rám</span>
+        </label>
+        <a href="#">Elfelejtett jelszó?</a>
+      </div>
+      <button type="submit" class="btn-submit">Bejelentkezés</button>
+    </form>
+
+    <form id="registerForm" class="modal-form hidden" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label>Teljes név</label>
+        <input type="text" placeholder="Kovacs Janos" required>
+      </div>
+      <div class="form-group">
+        <label>E-mail cím</label>
+        <input type="email" placeholder="pelda@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Jelszó</label>
+        <input type="password" placeholder="Minimum 8 karakter" required minlength="8">
+      </div>
+      <div class="form-group">
+        <label>Jelszó megerősítése</label>
+        <input type="password" placeholder="Jelszó újra" required>
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" required>
+        <span>Elfogadom az <a href="#">ÁSZF</a>-et és az <a href="#">Adatvédelmi irányelveket</a></span>
+      </label>
+      <button type="submit" class="btn-submit">Regisztráció</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
